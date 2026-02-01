@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravinder Singh Gahlot - Credit & Operations Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0F3460;
+            --secondary: #E94560;
+            --accent: #16A085;
+            --light: #F7F7F7;
+            --dark: #1a1a1a;
+            --text: #2c3e50;
+            --border: #e0e0e0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 52, 96, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            text-decoration: none;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+            flex-shrink: 0;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        nav ul.mobile-active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: rgba(15, 52, 96, 0.99);
+            padding: 1.5rem;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            padding: 40px 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a5f7a 100%);
+            color: white;
+            text-align: center;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(22, 160, 133, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: slideInDown 0.8s ease-out;
+            max-width: 100%;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            word-wrap: break-word;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            word-wrap: break-word;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 40px 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+            word-wrap: break-word;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            border-radius: 10px;
+            padding: 30px 1.5rem;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+        }
+
+        .about-text p {
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* Experience Section */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .experience-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+        }
+
+        .experience-card .company {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        .experience-card .duration {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-card ul li {
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            color: var(--text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .experience-card ul li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+
+        /* Education Section */
+        .education-timeline {
+            position: relative;
+        }
+
+        .education-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--accent);
+            position: relative;
+        }
+
+        .education-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+        }
+
+        .education-item .institution {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        .education-item .year {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a5f7a 100%);
+            color: white;
+            padding: 40px 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .contact-section h2 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 2rem;
+            word-wrap: break-word;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            word-break: break-word;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            word-break: break-all;
+            font-size: 0.95rem;
+        }
+
+        .contact-item a:hover {
+            color: var(--secondary);
+        }
+
+        .contact-item p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0.75rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                gap: 0;
+            }
+
+            .hero {
+                margin-top: 60px;
+                padding: 30px 1rem;
+                min-height: auto;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 30px 1rem;
+            }
+
+            .about {
+                padding: 20px 1rem;
+            }
+
+            .experience-card,
+            .skill-category,
+            .education-item {
+                padding: 1.2rem;
+            }
+
+            .contact-section {
+                padding: 30px 1rem;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 0.75rem;
+            }
+
+            .stat-item {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .experience-card h3,
+            .skill-category h3,
+            .education-item h3 {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">RSG</a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <ul id="navMenu">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Ravinder Singh Gahlot</h1>
+            <p class="subtitle">Credit & Operations Professional</p>
+            <p>Specialized in Credit Sanctioning, Underwriting & Financial Management with 5+ Years of Experience</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#contact" class="btn">View More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Professional Overview</h3>
+                    <p>Results-driven Credit and Operations professional with 5+ years of progressive experience in financial services, banking, and operations management.</p>
+                    <p>Proven expertise in credit sanctioning, underwriting, loan disbursement, and internal audit processes across multiple financial institutions including STFT Finance, Ummeed Housing Finance, and Satya Micro Capital Ltd.</p>
+                    <p>Strong analytical skills with demonstrated ability to assess creditworthiness, manage vendor relationships, and maintain regulatory compliance in fast-paced financial environments.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div>Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div>Organizations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div>Projects Handled</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <h3>Manager - Credit & Operations</h3>
+                <div class="company">STFT Finance, Delhi (NCR)</div>
+                <div class="duration">Aug 2024 - Present</div>
+                <ul>
+                    <li>Handle sanctioning conditions and personal discussions for Secured Loans (LAP)</li>
+                    <li>Conduct comprehensive financial statement analysis and credit evaluation</li>
+                    <li>Prepare CAM (Credit Assessment Module) for various income categories</li>
+                    <li>Track CIBIL scores and manage loan disbursement processes</li>
+                    <li>Calculate LTV, Insurance and FOIR/IIR ratios for loan cases</li>
+                    <li>Maintain MIS records and manage vendor relationships</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Credit Manager</h3>
+                <div class="company">Ummeed Housing Finance, NCR</div>
+                <div class="duration">Oct 2022 - Aug 2024</div>
+                <ul>
+                    <li>Managed sanctioning and disbursement for multiple secured loan products</li>
+                    <li>Handled Home Loans, LAP, Plot+Construction, and Refinance products</li>
+                    <li>Conducted residential and property verification visits</li>
+                    <li>Analyzed financial statements for comprehensive borrower assessment</li>
+                    <li>Calculated LTV and FOIR/IIR metrics using Ensource Software</li>
+                    <li>Coordinated with FI, Technical, and Legal vendors</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Internal Auditor</h3>
+                <div class="company">Satya Micro Capital Ltd, Rajsamand</div>
+                <div class="duration">Aug 2021 - Oct 2022</div>
+                <ul>
+                    <li>Verified loan files and maintained branch hygiene standards</li>
+                    <li>Conducted OD client visits for verification purposes</li>
+                    <li>Performed center visits to verify loan processing</li>
+                    <li>Conducted CGT, QT, GRT verifications before disbursement</li>
+                    <li>Identified and reported cash manipulation incidents</li>
+                    <li>Released branch audit reports within TAT requirements</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Senior Relationship Manager</h3>
+                <div class="company">Satin Credit Care Network Ltd, Bheror</div>
+                <div class="duration">Sept 2019 - July 2021</div>
+                <ul>
+                    <li>Supervised staff operations and branch activities</li>
+                    <li>Managed branch credit loan disbursement processes</li>
+                    <li>Verified CGT, CGT-2, and GRT documentation</li>
+                    <li>Maintained branch registers and cash books</li>
+                    <li>Performed daily branch closing procedures</li>
+                    <li>Ensured regulatory compliance and proper reconciliations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills & Expertise</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>🏦 Banking Software</h3>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>LOS</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Ensource</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Mail Systems & Zing HR</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>💼 Core Competencies</h3>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Credit Assessment</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>CIBIL & Risk Assessment</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Internal Audit</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>📊 Office & Analytics</h3>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>MS Office Suite</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Financial Analysis</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 92%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>MIS & Data Tracking</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="education-timeline">
+            <div class="education-item">
+                <h3>Master of Business Administration (MBA)</h3>
+                <div class="institution">Jaipur National University</div>
+                <div class="year">Specialization: Finance | 2020 - 2022</div>
+            </div>
+
+            <div class="education-item">
+                <h3>Bachelor of Arts (B.A.)</h3>
+                <div class="institution">Rajasthan University</div>
+                <div class="year">2015 - 2018</div>
+            </div>
+
+            <div class="education-item">
+                <h3>RSCIT (Rajasthan Skill Certificate in Information Technology)</h3>
+                <div class="institution">Vardhaman University</div>
+                <div class="year">2023</div>
+            </div>
+
+            <div class="education-item">
+                <h3>Senior Secondary Certificate</h3>
+                <div class="institution">Board of Secondary Education Rajasthan (BOSER)</div>
+                <div class="year">2015</div>
+            </div>
+
+            <div class="education-item">
+                <h3>Secondary Certificate</h3>
+                <div class="institution">Board of Secondary Education Rajasthan (BOSER)</div>
+                <div class="year">2013</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-section">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>📞 Phone</h4>
+                    <a href="tel:8947973763">+91 8947973763</a>
+                </div>
+                <div class="contact-item">
+                    <h4>📧 Email</h4>
+                    <a href="mailto:Rsing7480@gmail.com">Rsing7480@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <h4>📍 Location</h4>
+                    <p>Current: Delhi, Rajasthan<br>Permanent: Jaipur, Rajasthan</p>
+                </div>
+            </div>
+            <a href="mailto:Rsing7480@gmail.com" class="btn btn-primary">Send Me a Message</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ravinder Singh Gahlot. All rights reserved. | Credit & Operations Professional</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('mobile-active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('mobile-active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.style.color = 'white';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = '#E94560';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
